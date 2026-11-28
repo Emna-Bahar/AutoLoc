@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Repositories.ContratRepository;
 import tn.esprit.autoloc.domain.Contrat;
-
+import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import java.util.List;
 
 @AllArgsConstructor

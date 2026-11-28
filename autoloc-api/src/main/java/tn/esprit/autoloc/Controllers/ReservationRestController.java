@@ -2,6 +2,7 @@ package tn.esprit.autoloc.Controllers;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.DTO.ReservationResponseDto;
 import tn.esprit.autoloc.Services.IReservationServices;
 import tn.esprit.autoloc.domain.Reservation;
 import java.util.List;
@@ -36,5 +37,15 @@ public class ReservationRestController {
     @DeleteMapping("/supprimerReservation/{idReservation}")
     void supprimerReservation(@PathVariable("idReservation") Long id) {
         reservationServices.deleteReservation(id);
+    }
+
+    @GetMapping("/getReservationsDTO")
+    public List<ReservationResponseDto> getReservationsDTO() {
+        return reservationServices.getReservationsDTO();
+    }
+
+    @GetMapping("/getReservationsByClientDTO/{idClient}")
+    public List<ReservationResponseDto> getReservationsByClientDTO(@PathVariable("idClient") Long idClient) {
+        return reservationServices.getReservationsByClientDTO(idClient);
     }
 }

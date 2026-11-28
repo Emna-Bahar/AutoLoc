@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Repositories.AgenceRepository;
 import tn.esprit.autoloc.domain.Agence;
-
+import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import java.util.List;
 
 @Service
@@ -17,7 +17,8 @@ public class AgenceServicesImpl implements IAgenceServices{
     }
 
     public Agence getAgence(Long id) {
-        return agenceRepository.findById(id).get();
+        return agenceRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Agence", id));
     }
 
     public List<Agence> getAgences() {
