@@ -29,7 +29,7 @@ public class Agence {
     private String telephone;
 
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
-    private Set<Vehicule> vehicules = new HashSet<Vehicule>();
+    private Set<Vehicule> vehicules = new HashSet<>();
 
 
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
